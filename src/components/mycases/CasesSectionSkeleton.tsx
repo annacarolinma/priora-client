@@ -4,19 +4,19 @@ function Sk({ className = "" }: { className?: string }) {
 
 export default function CasesSectionSkeleton() {
   return (
-    <div className="h-full rounded-md p-4 flex flex-col gap-4">
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-4">
+    <div className="h-full rounded-md flex flex-col gap-4 md:p-4 lg:overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px] gap-4 xl:grid-cols-[minmax(0,1fr)_260px] 2xl:grid-cols-[minmax(0,1fr)_320px]">
 
         {/* LEFT */}
-        <div className="lg:col-span-3 flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="flex items-center gap-3">
             <Sk className="h-10 w-full rounded-md" />
             <Sk className="h-10 w-24 rounded-md shrink-0" />
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(16.5rem,calc((100%_-_3rem)/3))),1fr))] gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="w-full max-w-sm">
+              <div key={i} className="w-full min-w-0">
                 <div className="flex items-end justify-between">
                   <Sk className="h-7 w-24 rounded-b-none rounded-t-lg" />
                   <Sk className="mb-1 h-5 w-14 rounded-md" />

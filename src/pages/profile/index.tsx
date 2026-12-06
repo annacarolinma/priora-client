@@ -489,7 +489,7 @@ export default function Profile() {
           {header}
 
           {/* Perfil fixo à esquerda, abas + casos no resto; as duas colunas com a mesma altura */}
-          <div className="grid w-full flex-1 grid-cols-[minmax(0,1fr)] gap-5 p-4 md:p-6 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
+          <div className="grid w-full flex-1 grid-cols-[minmax(0,1fr)] gap-5 p-4 md:p-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
             {/* ══════════ Cartão do perfil ══════════ */}
             <aside className={`${CARD} flex flex-col`}>
               <div className="flex flex-1 flex-col items-center justify-center px-6 pb-6 pt-8 text-center">
@@ -678,7 +678,7 @@ export default function Profile() {
                   </div>
                 </form>
 
-                <aside className="grid grid-cols-[minmax(0,1fr)] content-start gap-3 md:grid-cols-3 2xl:grid-cols-2 2xl:border-l 2xl:border-[#3d3d3d] 2xl:pl-8" aria-label="Sobre seus dados">
+                <aside className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] content-start gap-3 2xl:grid-cols-2 2xl:border-l 2xl:border-[#3d3d3d] 2xl:pl-8" aria-label="Sobre seus dados">
                   <InfoCard icon={<FiUsers size={15} />} title="Quem vê seus dados">
                     Seu nome e sua foto aparecem para a equipe nos casos compartilhados com você.
                   </InfoCard>
@@ -768,7 +768,7 @@ export default function Profile() {
                   </div>
                 </form>
 
-                <aside className="grid grid-cols-[minmax(0,1fr)] content-start gap-3 md:grid-cols-3 2xl:grid-cols-2 2xl:border-l 2xl:border-[#3d3d3d] 2xl:pl-8" aria-label="Dicas de segurança">
+                <aside className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] content-start gap-3 2xl:grid-cols-2 2xl:border-l 2xl:border-[#3d3d3d] 2xl:pl-8" aria-label="Dicas de segurança">
                   <InfoCard icon={<FiShield size={15} />} title="Senha forte">
                     <ul className="mt-1 list-disc space-y-1 pl-4">
                       <li>Prefira uma frase longa a uma palavra curta.</li>

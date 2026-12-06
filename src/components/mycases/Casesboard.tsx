@@ -61,7 +61,8 @@ const PRIORITY_COLORS: Record<string, string> = {
   Crítica: "#FF6055",
 };
 
-const CARD_H = "h-44";
+// no desktop os dois gráficos dividem a altura que sobra, sem rolagem na coluna
+const CARD_H = "h-44 lg:h-auto lg:max-h-44 lg:min-h-32 lg:flex-1 [@media(max-height:700px)]:lg:min-h-24 [@media(max-height:700px)]:lg:gap-1 [@media(max-height:700px)]:lg:p-3";
 
 function PriorityChart({ cases }: { cases: CaseFromAPI[] }) {
   const data = ["Baixa", "Média", "Alta", "Crítica"].map((p) => ({
@@ -216,11 +217,11 @@ export default function CasesSection({ onCreateCase }: { onCreateCase: () => voi
   if (loading) return <CasesSectionSkeleton />;
 
   return (
-    <div className="h-full rounded-md p-4 flex flex-col gap-4">
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-4">
+    <div className="h-full rounded-md flex flex-col gap-4 md:p-4">
+      <div className="flex-1 grid grid-cols-1 gap-4 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_220px] lg:grid-rows-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_260px] 2xl:grid-cols-[minmax(0,1fr)_320px]">
 
         {/* LEFT */}
-        <div className="lg:col-span-3 flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4 lg:min-h-0">
 
           {/* Barra de filtros */}
           <div className="flex items-center gap-3">
@@ -271,51 +272,55 @@ export default function CasesSection({ onCreateCase }: { onCreateCase: () => voi
             <p className="text-sm text-gray-500">Nenhum caso encontrado.</p>
           )}
 
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((caso) => (
-              <CaseCard
-                key={caso.id}
-                caseId= {caso.id}
-                title={caso.nome}
-                description={caso.descricao}
-                status={caso.status}
-                priority={caso.prioridade}
-                suspects={caso.qtdSuspeitos}
-                evidences={caso.qtdEvidencias}
-                uncertainty={caso.incerteza}
-                suspeitoNome={caso.topSuspeitoNome}
-                suspeitoFotoUrl={caso.topSuspeitoFotoUrl ?? null}
-                suspeitoProbab={caso.topSuspeitoProbab}
-                location={
-                  caso.cidade && caso.estado
-                    ? `${caso.cidade}, ${caso.estado}`
-                    : caso.cidade ?? caso.estado ?? "—"
-                }
-                date={formatDate(caso.dataOcorrencia)}
-                responsible={
-                  caso.responsavelPrimeiroNome && caso.responsavelSobrenome
-                    ? `${caso.responsavelPrimeiroNome} ${caso.responsavelSobrenome}`
-                    : "—"
-                }
-              />
-            ))}
+          {/* no desktop a página não rola: só a lista de casos */}
+          <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2">
+            {/* no máximo 3 por fila; em telas menores, 2 ou 1 */}
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(16.5rem,calc((100%_-_3rem)/3))),1fr))] gap-6">
+              {filtered.map((caso) => (
+                <CaseCard
+                  key={caso.id}
+                  caseId= {caso.id}
+                  title={caso.nome}
+                  description={caso.descricao}
+                  status={caso.status}
+                  priority={caso.prioridade}
+                  suspects={caso.qtdSuspeitos}
+                  evidences={caso.qtdEvidencias}
+                  uncertainty={caso.incerteza}
+                  suspeitoNome={caso.topSuspeitoNome}
+                  suspeitoFotoUrl={caso.topSuspeitoFotoUrl ?? null}
+                  suspeitoProbab={caso.topSuspeitoProbab}
+                  location={
+                    caso.cidade && caso.estado
+                      ? `${caso.cidade}, ${caso.estado}`
+                      : caso.cidade ?? caso.estado ?? "—"
+                  }
+                  date={formatDate(caso.dataOcorrencia)}
+                  responsible={
+                    caso.responsavelPrimeiroNome && caso.responsavelSobrenome
+                      ? `${caso.responsavelPrimeiroNome} ${caso.responsavelSobrenome}`
+                      : "—"
+                  }
+                />
+              ))}
 
-            {/* espaços para novos casos: deixam a grade preenchida */}
-            {Array.from({ length: 5 }, (_, i) => (
-              <CaseSlot key={`slot-${i}`} onClick={onCreateCase} />
-            ))}
+              {/* espaços para novos casos: completam 6 lugares; depois disso, sobra só 1 */}
+              {Array.from({ length: Math.max(6 - filtered.length, 1) }, (_, i) => (
+                <CaseSlot key={`slot-${i}`} onClick={onCreateCase} />
+              ))}
+            </div>
           </div>
         </div>
 
         {/* RIGHT - sidebar */}
-        <div className="flex flex-col gap-4">
-          <div className="bg-[#2A2A2A] p-6 rounded-xl border border-[#3a3a3a] relative">
+        <div className="flex min-w-0 flex-col gap-4 lg:min-h-0 lg:gap-3 lg:overflow-y-auto lg:overflow-x-hidden 2xl:gap-4">
+          <div className="bg-[#2A2A2A] p-6 rounded-xl border border-[#3a3a3a] relative lg:shrink-0 lg:p-4 2xl:p-6 [@media(max-height:700px)]:lg:p-3">
             <p className="text-sm text-white">Total de casos ativos:</p>
-            <h3 className="text-4xl md:text-6xl font-bold mt-2">{ativos.length}</h3>
-            <FaRegFolderOpen className="absolute bottom-3 right-3 text-[#139C73]/48 text-4xl md:text-6xl" />
+            <h3 className="text-4xl md:text-6xl font-bold mt-2 lg:mt-1 lg:text-4xl xl:text-5xl 2xl:mt-2 2xl:text-6xl [@media(max-height:700px)]:lg:mt-0 [@media(max-height:700px)]:lg:text-3xl">{ativos.length}</h3>
+            <FaRegFolderOpen className="absolute bottom-3 right-3 text-[#139C73]/48 text-4xl md:text-6xl lg:text-3xl xl:text-4xl 2xl:text-6xl" />
           </div>
 
-          <div className="bg-[#2A2A2A] p-6 rounded-xl border border-[#3a3a3a] relative">
+          <div className="bg-[#2A2A2A] p-6 rounded-xl border border-[#3a3a3a] relative lg:shrink-0 lg:p-4 2xl:p-6 [@media(max-height:700px)]:lg:p-3">
             <TbHelp
               className="absolute top-3 right-3 text-gray-400 md:text-lg text-xl cursor-pointer"
               onMouseEnter={() => setShowTooltip(true)}
@@ -327,19 +332,19 @@ export default function CasesSection({ onCreateCase }: { onCreateCase: () => voi
               </div>
             )}
             <p className="text-sm text-white">Incerteza média:</p>
-            <h3 className="text-4xl md:text-6xl font-bold mt-2">{incertezaMedia}{incertezaMedia !== "—" && "%"}</h3>
-            <MdOutlineBrokenImage className="absolute bottom-3 right-3 text-[#139C73]/48 text-4xl md:text-6xl" />
+            <h3 className="text-4xl md:text-6xl font-bold mt-2 lg:mt-1 lg:text-4xl xl:text-5xl 2xl:mt-2 2xl:text-6xl [@media(max-height:700px)]:lg:mt-0 [@media(max-height:700px)]:lg:text-3xl">{incertezaMedia}{incertezaMedia !== "—" && "%"}</h3>
+            <MdOutlineBrokenImage className="absolute bottom-3 right-3 text-[#139C73]/48 text-4xl md:text-6xl lg:text-3xl xl:text-4xl 2xl:text-6xl" />
           </div>
 
           <div className={`bg-[#2A2A2A] p-4 rounded-xl border border-[#3a3a3a] flex flex-col gap-2 ${CARD_H}`}>
-            <p className="text-sm text-white">Prioridade de Casos Ativos:</p>
+            <p className="text-sm text-white [@media(max-height:700px)]:lg:text-xs">Prioridade de Casos Ativos:</p>
             <div className="flex-1 min-h-0">
               <PriorityChart cases={ativos} />
             </div>
           </div>
 
           <div className={`bg-[#2A2A2A] p-4 rounded-xl border border-[#3a3a3a] flex flex-col gap-2 ${CARD_H}`}>
-            <p className="text-sm text-white">Evolução da Incerteza Média:</p>
+            <p className="text-sm text-white [@media(max-height:700px)]:lg:text-xs">Evolução da Incerteza Média:</p>
             <div className="flex-1 min-h-0">
               <UncertaintyEvolutionChart points={evolution} />
             </div>
