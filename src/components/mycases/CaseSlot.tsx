@@ -6,7 +6,7 @@ import { FiPlus } from "react-icons/fi";
  */
 export default function CaseSlot({ onClick }: { onClick: () => void }) {
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full min-w-0">
       <div className="flex items-end">
         <span
           aria-hidden="true"

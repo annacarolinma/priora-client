@@ -74,7 +74,7 @@ export default function CaseCard({
     status === "Ativo" ? "bg-[#139C73]" : status === "Finalizado" ? "bg-[#8B8B8B]" : "bg-[#e0a030]";
 
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full min-w-0">
       {/* Aba da pasta: situação do caso (e a prioridade, à direita) */}
       <div className="flex items-end justify-between gap-2">
         <span className="relative z-10 -mb-px inline-flex items-center gap-2 rounded-t-lg border border-b-0 border-[#3a3a3a] bg-[#2A2A2A] px-3.5 py-1.5 text-xs font-semibold text-white/80">
